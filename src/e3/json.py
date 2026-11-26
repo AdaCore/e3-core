@@ -92,7 +92,7 @@ class JsonData(ABC):
 
 
 def dump_to_json_file(
-    path: str,
+    path: str | Path,
     obj: Any,  # noqa: ANN401  # JSON-serializable object, standard json.dump signature
 ) -> None:
     """Dump a Python object to a json file.
@@ -105,7 +105,7 @@ def dump_to_json_file(
 
 
 def load_from_json_file(
-    path: str,
+    path: str | Path,
     default: Any = None,  # noqa: ANN401  # polymorphic default value
     ignore_non_existing: bool = True,
 ) -> Any:  # noqa: ANN401  # JSON-deserialized object (dict, list, str, int, etc.)

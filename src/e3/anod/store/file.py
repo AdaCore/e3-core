@@ -315,7 +315,7 @@ class File:
         self.store.update_file_metadata(self.as_dict())
 
     @classmethod
-    def metadata_path(cls, dest_dir: str, name: str) -> str:
+    def metadata_path(cls, dest_dir: str | Path, name: str) -> str:
         """Return the path to the metadata file associated to a File.
 
         :param dest_dir: directory where the File is to be downloaded to
@@ -326,15 +326,15 @@ class File:
 
     def download(
         self,
-        dest_dir: str | None,
+        dest_dir: str | Path | None,
         as_name: str | None = None,
-        unpack_dir: str | None = None,
+        unpack_dir: str | Path | None = None,
         save_metadata: bool = True,
         remove_root_dir: RemoveRootDirType = True,
         unpack_cmd: Callable[..., None] | None = None,
         delete: bool = True,
         ignore: list[str] | None = None,
-        tmp_dir_root: str | None = None,
+        tmp_dir_root: str | Path | None = None,
     ) -> bool:
         """Download a file.
 
@@ -497,7 +497,7 @@ class File:
                         msg = f"cannot extract archive {downloaded_file}"
                         raise StoreError(msg) from e
 
-        self.unpack_dir = unpack_dir
+        self.unpack_dir = os.fspath(unpack_dir) if unpack_dir is not None else None
 
         if dest_dir is None:
             rm(downloaded_file)
@@ -620,7 +620,7 @@ class File:
     @classmethod
     def load_from_meta_file(
         cls: type[FileType],
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | StoreRWInterface | None = None,
         ignore_errors: Literal[False] = False,
@@ -630,7 +630,7 @@ class File:
     @classmethod
     def load_from_meta_file(
         cls: type[FileType],
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | StoreRWInterface | None = None,
         ignore_errors: Literal[True] = True,
@@ -639,7 +639,7 @@ class File:
     @classmethod
     def load_from_meta_file(
         cls,
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | StoreRWInterface | None = None,
         ignore_errors: bool = False,
@@ -670,7 +670,7 @@ class File:
             msg = f"error while loading metadata file {meta_path} ({e})"
             raise StoreError(msg) from e
 
-    def save_to_meta_file(self, dest_dir: str, name: str) -> None:
+    def save_to_meta_file(self, dest_dir: str | Path, name: str) -> None:
         """Dump as JSON file component information.
 
         :param dest_dir: directory in which the metadata file should be saved

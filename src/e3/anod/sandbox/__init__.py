@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 class SandBox:
     """Isolated build environment for Anod operations."""
 
-    def __init__(self, root_dir: str) -> None:
+    def __init__(self, root_dir: str | Path) -> None:
         """SandBox constructor."""
         self.root_dir: str = os.path.realpath(root_dir)
         self.build_id: str | None = None
