@@ -195,7 +195,7 @@ class Event:
                 result[key] = value
         return result
 
-    def dump(self, event_dir: str) -> str:
+    def dump(self, event_dir: str | Path) -> str:
         """Dump the event into a json file.
 
         :param event_dir: directory in which the json is dumped
@@ -213,7 +213,7 @@ class Event:
         return str(json_filename)
 
     @classmethod
-    def load(cls, json_filename: str) -> Event:
+    def load(cls, json_filename: str | Path) -> Event:
         """Retrieve an event from a JSON file.
 
         :param json_filename: file from which event is loaded

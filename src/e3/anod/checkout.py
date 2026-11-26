@@ -43,7 +43,7 @@ class CheckoutManager:
     """
 
     def __init__(
-        self, name: str, working_dir: str, compute_changelog: bool = True
+        self, name: str, working_dir: str | Path, compute_changelog: bool = True
     ) -> None:
         """Initialize CheckoutManager instance.
 

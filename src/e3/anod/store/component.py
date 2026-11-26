@@ -272,7 +272,7 @@ class Component:
         return attachments
 
     @classmethod
-    def metadata_path(cls, dest_dir: str, name: str) -> str:
+    def metadata_path(cls, dest_dir: str | Path, name: str) -> str:
         """Return path to file containing component metadata.
 
         :param dest_dir: directory in which the metadata file can be found
@@ -307,7 +307,7 @@ class Component:
                     removed = True
         return removed
 
-    def save_to_meta_file(self, dest_dir: str, name: str | None = None) -> None:
+    def save_to_meta_file(self, dest_dir: str | Path, name: str | None = None) -> None:
         """Dump as json file component information.
 
         :param dest_dir: directory in which the metadata file should
@@ -379,7 +379,7 @@ class Component:
     @classmethod
     def load_from_meta_file(
         cls: type[ComponentType],
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | None = None,
         ignore_errors: Literal[False] = False,
@@ -389,7 +389,7 @@ class Component:
     @classmethod
     def load_from_meta_file(
         cls: type[ComponentType],
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | None = None,
         ignore_errors: Literal[True] = True,
@@ -398,7 +398,7 @@ class Component:
     @classmethod
     def load_from_meta_file(
         cls,
-        dest_dir: str,
+        dest_dir: str | Path,
         name: str,
         store: StoreReadInterface | None = None,
         ignore_errors: bool = False,
@@ -556,15 +556,15 @@ class Component:
 
     def download(
         self,
-        dest_dir: str | None,
+        dest_dir: str | Path | None,
         as_name: str | None = None,
-        unpack_dir: str | None = None,
+        unpack_dir: str | Path | None = None,
         save_metadata: bool = True,
         remove_root_dir: RemoveRootDirType = True,
         unpack_cmd: Callable[..., None] | None = None,
         delete: bool = True,
         ignore: list[str] | None = None,
-        tmp_dir_root: str | None = None,
+        tmp_dir_root: str | Path | None = None,
     ) -> bool | None:
         """Download the binary file associated with a component.
 

@@ -14,6 +14,7 @@ from e3.log import getLogger
 if TYPE_CHECKING:
     import types
     from collections.abc import Iterator
+    from pathlib import Path
     from typing import Any
 
 logger = getLogger("cve")
@@ -45,7 +46,7 @@ class NVD:
 
     def __init__(
         self,
-        cache_db_path: str | None = None,
+        cache_db_path: str | Path | None = None,
         cache_backend: str | None = None,
         nvd_api_key: str | None = None,
     ) -> None:

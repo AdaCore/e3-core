@@ -72,7 +72,7 @@ class GitRepository:
     git: str | None = None
     log_stream: TextIO | IO[str] = sys.stdout
 
-    def __init__(self, working_tree: str) -> None:
+    def __init__(self, working_tree: str | Path) -> None:
         """Initialize a GitRepository object.
 
         :param working_tree: working tree of the GitRepository
@@ -80,7 +80,9 @@ class GitRepository:
         self.working_tree = working_tree
 
     @classmethod
-    def create(cls, repo_path: str, initial_content_path: str | None = None) -> str:
+    def create(
+        cls, repo_path: str | Path, initial_content_path: str | Path | None = None
+    ) -> str:
         """Create a local Git repository.
 
         :param repo_path: a local directory where to create the repository

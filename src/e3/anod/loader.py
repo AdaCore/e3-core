@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+import os
 import types
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -54,7 +55,7 @@ class AnodSpecRepository:
 
     def __init__(
         self,
-        spec_dir: str,
+        spec_dir: str | Path,
         spec_config: Any = None,  # noqa: ANN401  # plugin-specific configuration
         # Ideally should be spec_config: SpecConfig | None = None,
         # We keep it to Any to avoid mypy issues on other projects
@@ -79,7 +80,7 @@ class AnodSpecRepository:
         if not Path(spec_dir).is_dir():
             msg = f"spec directory {spec_dir} does not exist"
             raise SandBoxError(msg)
-        self.spec_dir = spec_dir
+        self.spec_dir = os.fspath(spec_dir)
 
         # Read the API version file
         version_file = Path(self.spec_dir, "VERSION")
