@@ -1,5 +1,9 @@
 """Tests for e3.os.platform."""
 
+import logging
+
+import pytest
+
 import e3.os.platform
 
 # CPU architecture bits
@@ -21,8 +25,22 @@ def test_system_info() -> None:
     assert s.os_version() == os_version
 
 
-def test_hostname() -> None:
-    """Test SystemInfo.hostname."""
+@pytest.mark.parametrize(
+    ("override", "expected_hostname"),
+    [
+        pytest.param(None, "foo", id="unset"),
+        pytest.param("", "foo", id="empty"),
+        pytest.param("bar", "bar", id="non-empty"),
+    ],
+)
+def test_hostname(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    override: str | None,
+    expected_hostname: str,
+) -> None:
+    """Test hostname detection and the E3_HOSTNAME override."""
+    monkeypatch.delenv("E3_HOSTNAME", raising=False)
     s = e3.os.platform.SystemInfo
     try:
         s.reset_cache()
@@ -39,7 +57,19 @@ def test_hostname() -> None:
             machine=real_uname.machine,
             processor=real_uname.processor,
         )
-        assert s.hostname() == ("foo", "example.net")
+        if override is not None:
+            monkeypatch.setenv("E3_HOSTNAME", override)
+        logger_name = "e3.os.platform"
+        caplog.clear()
+        with caplog.at_level(logging.WARNING, logger=logger_name):
+            assert s.hostname() == (expected_hostname, "example.net")
+        records = [record for record in caplog.records if record.name == logger_name]
+        if override == "":
+            assert len(records) == 1
+            assert records[0].levelno == logging.WARNING
+            assert "E3_HOSTNAME is empty" in records[0].message
+        else:
+            assert not records
     finally:
         #  reset hostname() to the default value
         s.reset_cache()
