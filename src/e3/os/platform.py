@@ -327,8 +327,12 @@ class SystemInfo:
         else:
             domain = UNKNOWN
 
-        # Hostname can be overriden by E3_HOSTNAME env variable
-        hostname = os.environ.get("E3_HOSTNAME", hostname)
+        hostname_override = os.environ.get("E3_HOSTNAME")
+        if hostname_override is not None:
+            if hostname_override == "":
+                logger.warning("E3_HOSTNAME is empty! Using the detected hostname.")
+            else:
+                hostname = hostname_override
         cls._hostname = (hostname, domain)
         return cls._hostname
 
