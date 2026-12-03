@@ -1410,7 +1410,7 @@ class Predicate:
         def as_json(self) -> str:
             """Get the representation of this build definition as a JSON string.
 
-            The dictionary representing this build defintion (as returned by
+            The dictionary representing this build definition (as returned by
             |bd.as_dict|) is turned into a JSON string using |json.dumps| with
             *sort_keys* set to **True**.
 
