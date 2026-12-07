@@ -156,6 +156,39 @@ def test_update_metadata(store: StoreRW) -> None:
     assert tmp["metadata"] == source.metadata
 
 
+def test_get_latest_file_info_filters(store: StoreRW) -> None:
+    """Test StoreReadOnly.get_latest_file_info."""
+    first = BuildInfo.create(store, DEFAULT_SETUP, "1.0", date="20241001")
+    second = BuildInfo.create(store, DEFAULT_SETUP, "2.0", date="20241002")
+    path = Path("latest-file.txt")
+    path.write_text("first")
+    old = File(
+        build_id=first.id,
+        kind=FileKind.source,
+        name="same-name",
+        filename=path.name,
+        resource_path=path,
+        store=store,
+    ).push()
+    path.write_text("second")
+    new = File(
+        build_id=second.id,
+        kind=FileKind.source,
+        name="same-name",
+        filename=path.name,
+        resource_path=path,
+        store=store,
+    ).push()
+
+    assert store.get_latest_file_info(name="same-name")[0]["_id"] == new.file_id
+    assert store.get_latest_file_info(build_date="20241001")[0]["_id"] == old.file_id
+    assert store.get_latest_file_info(fid=old.file_id)[0]["_id"] == old.file_id
+    assert store.get_latest_file_info(rid=new.resource_id)[0]["_id"] == new.file_id
+    assert store.get_latest_file_info(kind="attachment") == []
+    assert store.get_latest_file_info(setup="missing") == []
+    assert len(store.get_latest_file_info()) == 1
+
+
 def test_push(store: StoreRW) -> None:
     """Test push."""
     bid = BuildInfo.create(store, DEFAULT_SETUP, "1.0")

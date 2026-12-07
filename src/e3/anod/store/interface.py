@@ -197,6 +197,29 @@ class StoreReadInterface(AbstractContextManager, metaclass=abc.ABCMeta):
         """
 
     @abc.abstractmethod
+    def get_latest_file_info(
+        self,
+        kind: str | None = None,
+        setup: str | None = None,
+        name: str | None = None,
+        build_date: str | None = None,
+        fid: str | None = None,
+        rid: str | None = None,
+    ) -> list[FileDict]:
+        """Retrieve the latest file for each name matching the supplied filters.
+
+        Each filter may be None or "all" to match any value.
+
+        :param kind: file kind
+        :param setup: build setup
+        :param name: file name
+        :param build_date: build date
+        :param fid: file ID
+        :param rid: resource ID
+        :return: matching file dictionaries
+        """
+
+    @abc.abstractmethod
     def download_resource(self, resource_id: str, path: str) -> str:
         """Download a resource.
 
