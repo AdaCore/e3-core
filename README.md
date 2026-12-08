@@ -65,7 +65,7 @@ more details.
 Install
 =======
 
-requires: Python >=3.10
+requires: Python >= 3.11
 
 e3-core releases are available on PyPI and can be installed by running:
 
