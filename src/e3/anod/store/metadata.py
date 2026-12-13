@@ -5,15 +5,13 @@ from __future__ import annotations
 import json
 import logging
 import tempfile
-
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from e3.anod.store.interface import StoreRWInterface, StoreError
+from e3.anod.store.interface import StoreError, StoreRWInterface
 from e3.dsse import DSSE
 from e3.hash import sha1
 from e3.log import getLogger
-
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from e3.anod.store.component import Component
@@ -89,7 +87,7 @@ class DSSEMetadata(DSSE):
 
         try:
             # Download the file and return its content.
-            file_dicts: list[FileDict] = self.store_element.store.get_latest_file_info(  # type: ignore[attr-defined] # noqa: B950
+            file_dicts: list[FileDict] = self.store_element.store.get_latest_file_info(
                 kind=kind,
                 setup=setup,
                 name=attachment_name,
@@ -187,7 +185,7 @@ class DSSEMetadata(DSSE):
                     if retrieved_file_dicts:
                         # This file already exists, no need to upload it to Store.
                         file_dict = retrieved_file_dicts[0]
-                except Exception:
+                except Exception:  # noqa: BLE001, S110
                     pass
 
                 if not file_dict:
@@ -201,7 +199,7 @@ class DSSEMetadata(DSSE):
                     ),
                     payload_type=self.FILE_LINK_TYPE,
                 )
-        except Exception:
+        except Exception:  # noqa: BLE001
             linked_dsse = self
 
         return linked_dsse
