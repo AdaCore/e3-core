@@ -178,8 +178,10 @@ def pytest_sessionfinish(
         # test code.
         session.exitstatus = 3
 
-    if hasattr(session.config.option, "cov_source") and session.config.getoption(
-        "cov_source"
+    if (
+        not hasattr(session.config, "workerinput")
+        and hasattr(session.config.option, "cov_source")
+        and session.config.getoption("cov_source")
     ):
         # Load only the coverage package if it was activated using the --cov option
         from coverage import Coverage  # noqa: PLC0415  # optional dependency
