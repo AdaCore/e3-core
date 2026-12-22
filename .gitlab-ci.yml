@@ -17,7 +17,7 @@ variables:
     value: "py311-xdist,py312-xdist,py313-xdist,py314-xdist,py315-cov-xdist"
   WINDOWS_CI_TOX_ENV:
     description: "Tox environments to run on Windows."
-    value: "py313-xdist"
+    value: "py314-xdist"
 
 stages:
   - checks
